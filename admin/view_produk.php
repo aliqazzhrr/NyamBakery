@@ -53,30 +53,25 @@ if (
 ?>
 
 <!DOCTYPE html>
-
 <html lang="id">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - NyamBakery</title>
 
-<title>
-    Detail Produk - NyamBakery
-</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
-<link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
 
-<link
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    rel="stylesheet">
-
-<link
-    rel="stylesheet"
-    href="../assets/css/style.css">
-
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css">
 </head>
 
 <body>
@@ -85,235 +80,208 @@ if (
 
 <div class="main-content">
 
-<!-- HEADER -->
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="page-title mb-1">
+                👁️ Detail Produk
+            </h2>
 
-    <div>
+            <p class="text-muted mb-0">
+                Informasi lengkap produk NyamBakery
+            </p>
+        </div>
 
-        <h2 class="page-title mb-1">
-            👁️ Detail Produk
-        </h2>
+        <div class="d-flex gap-3">
 
-        <p class="text-muted mb-0">
-            Informasi lengkap produk NyamBakery
-        </p>
+            <a href="produk.php" class="btn-batal">
+                <i class="bi bi-arrow-left-circle"></i>
+                Kembali
+            </a>
 
-    </div>
+            <a
+                href="edit_produk.php?id=<?= $produk['id']; ?>"
+                class="btn-simpan">
 
-    <div class="d-flex gap-2">
+                <i class="bi bi-pencil-square"></i>
+                Edit Produk
+            </a>
 
-        <a
-            href="produk.php"
-            class="btn-back">
-
-            <i class="bi bi-arrow-left"></i>
-            Kembali
-
-        </a>
-
-        <a
-            href="edit_produk.php?id=<?= $produk['id']; ?>"
-            class="btn-save">
-
-            <i class="bi bi-pencil-square"></i>
-            Edit Produk
-
-        </a>
+        </div>
 
     </div>
 
-</div>
+    <!-- FOTO PRODUK -->
+    <div class="card-custom p-4 mb-4">
 
-<!-- FOTO -->
-
-<div class="card-custom p-4 mb-4">
-
-    <div class="text-center">
-
-        <img
-            src="<?= $gambar; ?>"
-            alt="<?= $produk['nama_produk']; ?>"
-            class="img-fluid rounded shadow-sm"
-            style="
-                max-height:450px;
-                width:auto;
-                object-fit:cover;
-            ">
-
-    </div>
-
-</div>
-
-<!-- GALERI -->
-
-<?php if(mysqli_num_rows($queryGaleri) > 0): ?>
-
-<div class="card-custom p-4 mb-4">
-
-    <h5 class="fw-bold mb-3">
-        🖼️ Galeri Produk
-    </h5>
-
-    <div class="row">
-
-        <?php while($g = mysqli_fetch_assoc($queryGaleri)): ?>
-
-        <div class="col-lg-3 col-md-4 col-6 mb-3 galeri-view">
+        <div class="text-center">
 
             <img
-                src="../uploads/galeri/<?= $g['gambar']; ?>"
+                src="<?= $gambar; ?>"
+                alt="<?= $produk['nama_produk']; ?>"
                 class="img-fluid rounded shadow-sm"
                 style="
-                    height:220px;
-                    width:100%;
+                    max-height:450px;
+                    width:auto;
                     object-fit:cover;
                 ">
 
         </div>
 
-        <?php endwhile; ?>
+    </div>
+
+    <!-- GALERI -->
+    <?php if(mysqli_num_rows($queryGaleri) > 0): ?>
+
+    <div class="card-custom p-4 mb-4">
+
+        <h5 class="fw-bold mb-3">
+            🖼️ Galeri Produk
+        </h5>
+
+        <div class="row">
+
+            <?php while($g = mysqli_fetch_assoc($queryGaleri)): ?>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-3">
+
+                <img
+                    src="../uploads/galeri/<?= $g['gambar']; ?>"
+                    class="img-fluid rounded shadow-sm"
+                    style="
+                        height:220px;
+                        width:100%;
+                        object-fit:cover;
+                    ">
+
+            </div>
+
+            <?php endwhile; ?>
+
+        </div>
 
     </div>
 
-</div>
+    <?php endif; ?>
 
-<?php endif; ?>
+    <!-- DETAIL PRODUK -->
+   <!-- INFORMASI PRODUK -->
 
-<!-- DETAIL -->
+<!-- INFORMASI PRODUK -->
 
 <div class="card-custom p-4 mb-4">
 
     <div class="row g-4">
 
-        <div class="col-md-6">
+        <!-- INFORMASI -->
+        <div class="col-lg-7">
 
-            <h3 class="fw-bold mb-4">
-
+            <h2 class="product-title">
                 <?= $produk['nama_produk']; ?>
+            </h2>
 
-            </h3>
+            <div class="info-box">
+                <div class="info-label">
+                    🍪 Kategori
+                </div>
 
-            <table class="table">
+                <div class="info-value">
+                    <?= $produk['nama_kategori']; ?>
+                </div>
+            </div>
 
-                <tr>
-                    <th width="180">
-                        Kategori
-                    </th>
-                    <td>
-                        <?= $produk['nama_kategori'] ?? '-'; ?>
-                    </td>
-                </tr>
+            <div class="info-box">
+                <div class="info-label">
+                    💰 Harga
+                </div>
 
-                <tr>
-                    <th>
-                        Harga
-                    </th>
-                    <td>
-                        Rp <?= number_format($produk['harga'], 0, ',', '.'); ?>
-                    </td>
-                </tr>
+                <div class="info-value price-text">
+                    Rp <?= number_format($produk['harga'],0,',','.'); ?>
+                </div>
+            </div>
 
-                <tr>
-                    <th>
-                        Diskon
-                    </th>
-                    <td>
+            <div class="info-box">
+                <div class="info-label">
+                    🎁 Diskon
+                </div>
 
-                        <?php if($produk['diskon'] > 0): ?>
+                <div class="info-value">
+                    <?= $produk['diskon'] > 0
+                        ? $produk['diskon'].'%'
+                        : '-'; ?>
+                </div>
+            </div>
 
-                            <?= $produk['diskon']; ?>%
+            <div class="info-box">
+                <div class="info-label">
+                    ⚖️ Berat Produk
+                </div>
 
-                        <?php else: ?>
-
-                            -
-
-                        <?php endif; ?>
-
-                    </td>
-                </tr>
-
-                <tr>
-                    <th>
-                        Berat
-                    </th>
-                    <td>
-                        <?= $produk['berat']; ?>
-                        <?= $produk['satuan_berat']; ?>
-                    </td>
-                </tr>
-
-            </table>
+                <div class="info-value">
+                    <?= $produk['berat']; ?>
+                    <?= $produk['satuan_berat']; ?>
+                </div>
+            </div>
 
         </div>
 
-        <div class="col-md-6">
+        <!-- STATUS -->
+        <div class="col-lg-5">
 
-    <h5 class="fw-bold mb-4">
-        Status Produk
-    </h5>
+            <h4 class="status-title">
+                Status Produk
+            </h4>
 
-    <div class="d-flex flex-wrap gap-2 mb-4">
+            <div class="d-flex flex-wrap gap-2 mb-4">
 
-        <?php $adaStatus = false; ?>
+                <?php if($produk['produk_baru']==1): ?>
+                    <span class="badge bg-primary fs-6">
+                        🆕 Produk Baru
+                    </span>
+                <?php endif; ?>
 
-        <?php if($produk['produk_baru'] == 1): ?>
-            <?php $adaStatus = true; ?>
-            <span class="badge bg-primary fs-6">
-                🆕 Produk Baru
-            </span>
-        <?php endif; ?>
+                <?php if($produk['best_seller']==1): ?>
+                    <span class="badge bg-danger fs-6">
+                        🔥 Best Seller
+                    </span>
+                <?php endif; ?>
 
-        <?php if($produk['best_seller'] == 1): ?>
-            <?php $adaStatus = true; ?>
-            <span class="badge bg-danger fs-6">
-                🔥 Best Seller
-            </span>
-        <?php endif; ?>
+                <?php if($produk['halal']=='Ya'): ?>
+                    <span class="badge bg-success fs-6">
+                        ✅ Halal
+                    </span>
+                <?php endif; ?>
 
-        <?php if($produk['halal'] == 'Ya'): ?>
-            <?php $adaStatus = true; ?>
-            <span class="badge bg-success fs-6">
-                ✅ Halal
-            </span>
-        <?php endif; ?>
+                <?php if($produk['diarsipkan']==1): ?>
+                    <span class="badge bg-secondary fs-6">
+                        📦 Diarsipkan
+                    </span>
+                <?php endif; ?>
 
-        <?php if($produk['diarsipkan'] == 1): ?>
-            <?php $adaStatus = true; ?>
-            <span class="badge bg-secondary fs-6">
-                📦 Diarsipkan
-            </span>
-        <?php endif; ?>
+            </div>
 
-        <?php if(!$adaStatus): ?>
-            <span class="text-muted">
-                Tidak ada status
-            </span>
-        <?php endif; ?>
+            <div class="status-card">
+                <small>📦 Stok Produk</small>
+
+                <strong>
+                    <?= $produk['jumlah_stok']; ?>
+                </strong>
+            </div>
+
+            <div class="status-card">
+                <small>🏷 SKU Produk</small>
+
+                <strong>
+                    <?= !empty($produk['sku'])
+                        ? $produk['sku']
+                        : '-'; ?>
+                </strong>
+            </div>
+
+        </div>
 
     </div>
-
-    <table class="table">
-
-        <tr>
-            <th width="120">
-                📦 Stok
-            </th>
-            <td>
-                <?= $produk['jumlah_stok']; ?>
-            </td>
-        </tr>
-
-        <tr>
-            <th>
-                🏷 SKU
-            </th>
-            <td>
-                <?= !empty($produk['sku']) ? $produk['sku'] : '-'; ?>
-            </td>
-        </tr>
-
-    </table>
 
 </div>
 
@@ -321,30 +289,34 @@ if (
 
 <div class="card-custom p-4 mb-4">
 
-    <h5 class="fw-bold">
+    <h4 class="status-title">
         📝 Deskripsi Produk
-    </h5>
-
-    <hr>
+    </h4>
 
     <?php
 
-        $detailProduk = explode(
-            "====================",
-            $produk['deskripsi']
-        );
+    $detailProduk = explode(
+        "====================",
+        $produk['deskripsi']
+    );
 
-        foreach($detailProduk as $detail):
+    foreach($detailProduk as $detail):
 
-        ?>
+    ?>
 
-        <div class="alert alert-light border mb-3">
-            <?= nl2br(trim($detail)); ?>
+        <div class="info-box">
+            <div class="info-value"
+                 style="
+                    font-size:16px;
+                    font-weight:500;
+                    line-height:1.8;
+                 ">
+                <?= nl2br(trim($detail)); ?>
+            </div>
         </div>
 
     <?php endforeach; ?>
 
-</div>
 </div>
 
 </body>

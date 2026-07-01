@@ -228,20 +228,23 @@ if(isset($_POST['simpan'])){
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-<title>Tambah Produk</title>
+    <title>Tambah Produk</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-<link rel="stylesheet"
-href="../assets/css/style.css">
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
 
 </head>
 
@@ -252,263 +255,324 @@ href="../assets/css/style.css">
 </div>
 
 <div class="main-content">
-
 <div class="container-fluid">
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- HEADER -->
 
-<h2>
-<i class="bi bi-plus-circle"></i>
-Tambah Produk
-</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-<div class="d-flex gap-3 mb-4">
+        <h2>
+            <i class="bi bi-plus-circle"></i>
+            Tambah Produk
+        </h2>
 
-    <a href="produk.php" class="btn-back">
-    <i class="bi bi-arrow-left"></i>
-    Kembali
-</a>
+        <div class="d-flex gap-2">
 
-</div>
-</div>
+            <a href="produk.php"
+               class="btn-add-product">
 
-<form method="POST"
-enctype="multipart/form-data">
+                <i class="bi bi-arrow-left-circle"></i>
+                Kembali
 
-<div class="card card-custom mb-4">
+            </a>
 
-<div class="card-body">
+        </div>
 
-<h5 class="mb-4">
-Informasi Produk
-</h5>
+    </div>
 
-<div class="row">
+    <form method="POST"
+          enctype="multipart/form-data">
 
-<div class="col-md-6 mb-3">
-<label>Nama Produk</label>
-<input type="text"
-name="nama_produk"
-class="form-control"
-required>
-</div>
+        <!-- INFORMASI PRODUK -->
 
-<div class="col-md-6 mb-3">
-<label>SKU</label>
-<input type="text"
-name="sku"
-class="form-control">
-</div>
+        <div class="card card-custom mb-4">
 
-<div class="col-md-6 mb-3">
-    <label>Jenis Kue</label>
-    <select name="jenis_kue" class="form-select">
-        <option value="Cookies">Cookies</option>
-        <option value="Cake">Cake</option>
-        <option value="Pastry">Pastry</option>
-    </select>
-</div>
+            <div class="card-body">
 
-<div class="col-md-6 mb-3">
-<label>Kategori</label>
+                <h5 class="mb-4">
+                    Informasi Produk
+                </h5>
 
-<select
-name="kategori_id"
-class="form-select"
-required>
+                <div class="row">
 
-<option value="">
-Pilih Kategori
-</option>
+                    <div class="col-md-6 mb-3">
 
-<?php while($k = mysqli_fetch_assoc($kategori)): ?>
+                        <label>Nama Produk</label>
 
-<option value="<?= $k['id']; ?>">
-<?= $k['nama_kategori']; ?>
-</option>
+                        <input type="text"
+                               name="nama_produk"
+                               class="form-control"
+                               required>
 
-<?php endwhile; ?>
-</select>
-</div>
+                    </div>
 
-<div class="col-md-6 mb-3">
-<label>Harga</label>
-<input type="number"
-name="harga"
-class="form-control"
-required>
-</div>
+                    <div class="col-md-6 mb-3">
 
-<div class="col-md-6 mb-3">
-<label>Diskon (%)</label>
-<input type="number"
-name="diskon"
-value="0"
-class="form-control">
-</div>
+                        <label>Kategori</label>
 
-<div class="col-md-6 mb-3">
-<label>Stok</label>
-<input
-type="number"
-name="jumlah_stok"
-class="form-control"
-value="0">
-</div>
+                        <select name="kategori_id"
+                                class="form-select"
+                                required>
 
-<div class="col-md-6 mb-3">
-<label>Berat</label>
-<input type="number"
-name="berat"
-class="form-control">
-</div>
+                            <option value="">
+                                Pilih Kategori
+                            </option>
 
-<div class="col-md-6 mb-3">
-<label>Satuan Berat</label>
+                            <?php while($k = mysqli_fetch_assoc($kategori)): ?>
 
-<select
-name="satuan_berat"
-class="form-select">
+                                <option value="<?= $k['id']; ?>">
+                                    <?= $k['nama_kategori']; ?>
+                                </option>
 
-<option value="gram">Gram</option>
-<option value="kg">Kg</option>
+                            <?php endwhile; ?>
 
-</select>
+                        </select>
 
-</div>
+                    </div>
 
-</div>
+                    <div class="col-md-6 mb-3">
 
-</div>
+                        <label>SKU</label>
 
-</div>
+                        <input type="text"
+                               name="sku"
+                               class="form-control">
 
-<div class="card card-custom mb-4">
+                    </div>
 
-<div class="card-body">
+                    <div class="col-md-6 mb-3">
 
-<h5 class="mb-4">
-Detail Produk
-</h5>
+                        <label>Harga</label>
 
-<div id="deskripsiContainer">
-<div class="deskripsi-item mb-3">
-<textarea
-name="deskripsi[]"
-class="form-control"
-rows="5"
-placeholder="Masukkan detail produk"></textarea>
-</div>
-</div>
+                        <input type="number"
+                               name="harga"
+                               class="form-control"
+                               required>
 
-<button
-type="button"
-class="btn btn-outline-primary"
-onclick="tambahDeskripsi()">
+                    </div>
 
-<i class="bi bi-plus-circle"></i>
-Tambah Detail
-</button>
-</div>
-</div>
+                    <div class="col-md-6 mb-3">
 
-<div class="card card-custom mb-4">
-<div class="card-body">
+                        <label>Diskon (%)</label>
 
-<h5 class="mb-4">
-Status Produk
-</h5>
+                        <input type="number"
+                               name="diskon"
+                               value="0"
+                               class="form-control">
 
-<div class="form-check form-switch">
-<input class="form-check-input"
-type="checkbox"
-name="produk_baru">
+                    </div>
 
-<label class="form-check-label">
-Produk Baru 🆕 
-</label>
-</div>
+                    <div class="col-md-6 mb-3">
 
-<div class="form-check form-switch">
-<input class="form-check-input"
-type="checkbox"
-name="best_seller">
+                        <label>Stok</label>
 
-<label class="form-check-label">
-Best Seller 🔥
-</label>
-</div>
+                        <input type="number"
+                               name="jumlah_stok"
+                               class="form-control"
+                               value="0">
 
-<div class="form-check form-switch">
-<input class="form-check-input"
-type="checkbox"
-name="halal">
+                    </div>
 
-<label class="form-check-label">
-Halal ✅
-</label>
-</div>
+                    <div class="col-md-6 mb-3">
 
-<div class="form-check form-switch">
-<input class="form-check-input"
-type="checkbox"
-name="diarsipkan">
+                        <label>Berat</label>
 
-<label class="form-check-label">
-Arsipkan Produk 📦
-</label>
-</div>
+                        <input type="number"
+                               name="berat"
+                               class="form-control">
 
-<hr>
+                    </div>
 
-<label>Thumbnail Utama</label>
+                    <div class="col-md-6 mb-3">
 
-<input
-type="file"
-name="thumbnail"
-class="form-control mb-3"
-onchange="previewImage(event)">
+                        <label>Satuan Berat</label>
 
-<img
-id="preview"
-style="max-width:200px;border-radius:15px;display:none;">
+                        <select name="satuan_berat"
+                                class="form-select">
 
-<label>Galeri Produk</label>
-<input
-type="file"
-name="galeri[]"
-multiple
-class="form-control">
+                            <option value="gram">
+                                Gram
+                            </option>
 
-</div>
-</div>
+                            <option value="kg">
+                                Kg
+                            </option>
 
-<div class="d-flex justify-content-end gap-3 mt-4">
+                        </select>
 
-    <a href="produk.php" class="btn-cancel">
-    <i class="bi bi-x-circle"></i>
-    Batal
-</a>
-<button type="submit" name="simpan" class="btn-save">
-    <i class="bi bi-floppy"></i>
-    Tambah Produk
-</button>
+                    </div>
 
-</div>
+                </div>
 
-</form>
+            </div>
+
+        </div>
+
+        <!-- DETAIL PRODUK -->
+
+        <div class="card card-custom mb-4">
+
+            <div class="card-body">
+
+                <h5 class="mb-4">
+                    Detail Produk
+                </h5>
+
+                <div id="deskripsiContainer">
+
+                    <div class="deskripsi-item mb-3">
+
+                        <textarea
+                            name="deskripsi[]"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Masukkan detail produk"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-add-detail"
+                        onclick="tambahDeskripsi()">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Tambah Detail
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- STATUS PRODUK -->
+
+        <div class="card card-custom mb-4">
+
+            <div class="card-body">
+
+                <h5 class="mb-4">
+                    Status Produk
+                </h5>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="produk_baru">
+
+                    <label class="form-check-label">
+                        Produk Baru 🆕
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="best_seller">
+
+                    <label class="form-check-label">
+                        Best Seller 🔥
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="halal">
+
+                    <label class="form-check-label">
+                        Halal ✅
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="diarsipkan">
+
+                    <label class="form-check-label">
+                        Arsipkan Produk 📦
+                    </label>
+
+                </div>
+
+                <hr>
+
+                <!-- THUMBNAIL -->
+
+                <label>
+                    Thumbnail Utama
+                </label>
+
+                <input type="file"
+                       name="thumbnail"
+                       class="form-control mb-3"
+                       onchange="previewImage(event)">
+
+                <img id="preview"
+                     style="max-width:200px;
+                            border-radius:15px;
+                            display:none;">
+
+                <!-- GALERI -->
+
+                <label>
+                    Galeri Produk
+                </label>
+
+                <input type="file"
+                       name="galeri[]"
+                       multiple
+                       class="form-control">
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <div class="d-flex justify-content-end gap-3 mt-4">
+
+            <a href="produk.php"
+               class="btn-batal">
+
+                <i class="bi bi-x-circle"></i>
+                Batal
+
+            </a>
+
+            <button type="submit"
+                    name="simpan"
+                    class="btn-simpan">
+
+                <i class="bi bi-check-circle-fill"></i>
+                Simpan Produk
+
+            </button>
+
+        </div>
+
+    </form>
 
 </div>
 </div>
 
 <script>
+
 function previewImage(event){
 
     let preview =
-    document.getElementById('preview');
+        document.getElementById('preview');
 
     preview.src =
-    URL.createObjectURL(event.target.files[0]);
+        URL.createObjectURL(event.target.files[0]);
 
     preview.style.display = 'block';
 }
@@ -516,13 +580,13 @@ function previewImage(event){
 function tambahDeskripsi(){
 
     let container =
-    document.getElementById('deskripsiContainer');
+        document.getElementById('deskripsiContainer');
 
     let item =
-    document.createElement('div');
+        document.createElement('div');
 
     item.className =
-    'deskripsi-item mb-3';
+        'deskripsi-item mb-3';
 
     item.innerHTML = `
         <textarea
@@ -532,10 +596,10 @@ function tambahDeskripsi(){
             placeholder="Masukkan detail produk">
         </textarea>
 
-        <button
-            type="button"
-            class="btn btn-sm btn-danger"
-            onclick="hapusDeskripsi(this)">
+        <button type="button"
+                class="btn-delete-detail"
+                onclick="hapusDeskripsi(this)">
+            <i class="bi bi-trash"></i>
             Hapus Detail
         </button>
     `;
@@ -548,6 +612,8 @@ function hapusDeskripsi(btn){
     btn.parentElement.remove();
 
 }
+
 </script>
+
 </body>
 </html>

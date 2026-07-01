@@ -65,7 +65,7 @@ $mulai = ($halaman - 1) * $batas;
 
 $queryTotal = mysqli_query($conn,"
     SELECT COUNT(*) AS total
-    FROM produk
+    FROM produk AS produk
     LEFT JOIN kategori_produk
     ON produk.kategori_id = kategori_produk.id
     $where
@@ -79,13 +79,17 @@ $queryProduk = mysqli_query($conn,"
     SELECT
         produk.*,
         kategori_produk.nama_kategori
-    FROM produk
+    FROM produk AS produk
     LEFT JOIN kategori_produk
     ON produk.kategori_id = kategori_produk.id
     $where
     ORDER BY produk.id DESC
     LIMIT $mulai, $batas
 ");
+if(!$queryProduk){
+    die(mysqli_error($conn));
+}
+
 /*
 |--------------------------------------------------------------------------
 | DATA FILTER JENIS KUE
@@ -201,23 +205,21 @@ $queryKategori = mysqli_query($conn,"
 
 <div class="card-custom p-4">
 
-    <div class="table-responsive">
+    <div class="table-responsive admin-table">
 
-        <table class="table table-hover align-middle product-table">
+        <table class="table align-middle product-table">
 
             <thead>
 
                 <tr>
-
-                    <th width="100">Foto</th>
-                    <th>Nama Produk</th>
-                    <th>Kategori</th>
-                    <th width="170">Harga</th>
-                    <th width="100">Promo</th>
-                    <th width="90">Stok</th>
-                   <th width="110">Label</th>
-                    <th width="190">Aksi</th>
-
+                    <th width="90">Foto</th>
+                    <th width="32%">Produk</th>
+                    <th width="13%">Kategori</th>
+                    <th width="13%">Harga</th>
+                    <th width="8%">Promo</th>
+                    <th width="10%">Stok</th>
+                    <th width="10%">Status</th>
+                    <th width="14%">Aksi</th>
                 </tr>
 
             </thead>
@@ -273,9 +275,9 @@ $queryKategori = mysqli_query($conn,"
 
                     <td>
 
-                        <strong class="d-block">
+                        <div class="product-name">
                             <?= $produk['nama_produk']; ?>
-                        </strong>
+                        </div>
 
                         <small class="text-muted">
                             <?= $produk['slug']; ?>
@@ -286,13 +288,9 @@ $queryKategori = mysqli_query($conn,"
                     <!-- KATEGORI -->
 
                     <td>
-
-                        <span class="badge bg-light text-dark">
-
-                            <?= $produk['nama_kategori'] ?? '-'; ?>
-
+                        <span class="category-badge">
+                            <?= $produk['nama_kategori']; ?>
                         </span>
-
                     </td>
 
                     <!-- HARGA -->
@@ -312,7 +310,7 @@ $queryKategori = mysqli_query($conn,"
 
                             </div>
 
-                            <div class="price-new">
+                            <div class="product-price discount-price">
 
                                 Rp <?= number_format(
                                     $hargaDiskon,
@@ -325,7 +323,7 @@ $queryKategori = mysqli_query($conn,"
 
                         <?php else: ?>
 
-                            <div class="price-normal">
+                            <div class="product-price">
 
                                 Rp <?= number_format(
                                     $produk['harga'],
@@ -367,71 +365,63 @@ $queryKategori = mysqli_query($conn,"
                                         <!-- STOK -->
 
                     <td>
-
                         <?php if($produk['jumlah_stok'] > 10): ?>
 
-                            <span class="badge bg-success">
-
-                                <?= $produk['jumlah_stok']; ?>
-
+                            <span class="stok-aman">
+                                Stok <?= $produk['jumlah_stok']; ?>
                             </span>
 
-                        <?php elseif($produk['jumlah_stok'] > 0): ?>
+                            <?php elseif($produk['jumlah_stok'] > 0): ?>
 
-                            <span class="badge bg-warning text-dark">
-
-                                <?= $produk['jumlah_stok']; ?>
-
+                            <span class="stok-sedikit">
+                                Sisa <?= $produk['jumlah_stok']; ?>
                             </span>
 
-                        <?php else: ?>
+                            <?php else: ?>
 
-                            <span class="badge bg-danger">
-
+                            <span class="stok-habis">
                                 Habis
-
                             </span>
 
                         <?php endif; ?>
-
                     </td>
 
                     <!-- STATUS -->
 
                       <td class="fs-5">
+                            <div class="product-status">
+                                <?php if($produk['produk_baru'] == 1): ?>
+                                    🆕
+                                <?php endif; ?>
 
-    <?php if($produk['produk_baru'] == 1): ?>
-        🆕
-    <?php endif; ?>
+                                <?php if($produk['best_seller'] == 1): ?>
+                                    🔥
+                                <?php endif; ?>
 
-    <?php if($produk['best_seller'] == 1): ?>
-        🔥
-    <?php endif; ?>
+                                <?php if($produk['halal'] == 'Ya'): ?>
+                                    ✅
+                                <?php endif; ?>
 
-    <?php if($produk['halal'] == 'Ya'): ?>
-        ✅
-    <?php endif; ?>
+                                <?php if($produk['diarsipkan'] == 1): ?>
+                                    📦
+                                <?php endif; ?>
 
-    <?php if($produk['diarsipkan'] == 1): ?>
-        📦
-    <?php endif; ?>
+                                <?php if(
+                                    $produk['produk_baru'] != 1 &&
+                                    $produk['best_seller'] != 1 &&
+                                    $produk['halal'] != 'Ya' &&
+                                    $produk['diarsipkan'] != 1
+                                ): ?>
 
-    <?php if(
-        $produk['produk_baru'] != 1 &&
-        $produk['best_seller'] != 1 &&
-        $produk['halal'] != 'Ya' &&
-        $produk['diarsipkan'] != 1
-    ): ?>
+                                    -
 
-        -
-
-    <?php endif; ?>
-
-</td>
+                                <?php endif; ?>
+                            </div>
+                        </td>
   
                     <!-- AKSI -->
 
-                   <td width="150" class="text-center">
+                   <td width="130"">
 
     <div class="action-group">
 
@@ -490,14 +480,21 @@ $queryKategori = mysqli_query($conn,"
 
         <ul class="pagination">
 
-            <?php for($i = 1; $i <= $totalHalaman; $i++): ?>
+            <?php if($halaman > 1): ?>
+            <li class="page-item">
+                <a class="page-link"
+                href="?halaman=<?= $halaman-1; ?>&keyword=<?= $_GET['keyword'] ?? ''; ?>&kategori=<?= $_GET['kategori'] ?? ''; ?>">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            <?php endif; ?>
+
+            <?php for($i=1; $i <= $totalHalaman; $i++): ?>
 
             <li class="page-item <?= ($i == $halaman) ? 'active' : ''; ?>">
 
                 <a class="page-link"
-                   href="?halaman=<?= $i; ?>
-                   &keyword=<?= $_GET['keyword'] ?? ''; ?>
-                   &kategori=<?= $_GET['kategori'] ?? ''; ?>">
+                href="?halaman=<?= $i; ?>&keyword=<?= $_GET['keyword'] ?? ''; ?>&kategori=<?= $_GET['kategori'] ?? ''; ?>">
 
                     <?= $i; ?>
 
@@ -506,6 +503,15 @@ $queryKategori = mysqli_query($conn,"
             </li>
 
             <?php endfor; ?>
+
+            <?php if($halaman < $totalHalaman): ?>
+            <li class="page-item">
+                <a class="page-link"
+                href="?halaman=<?= $halaman+1; ?>&keyword=<?= $_GET['keyword'] ?? ''; ?>&kategori=<?= $_GET['kategori'] ?? ''; ?>">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            <?php endif; ?>
 
         </ul>
 

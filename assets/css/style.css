@@ -335,20 +335,62 @@ label{
    SEARCH BOX
 ================================================== */
 
+.kategori-box{
+    position:relative;
+    min-width:210px;
+}
+
+.kategori-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--text-soft);
+    z-index:2;
+}
+
+.kategori-box select{
+    width:100%;
+    height:52px;
+    padding:0 20px 0 40px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:var(--card);
+    color:var(--primary);
+    outline:none;
+    transition:.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,.04);
+}
+
+.kategori-box select:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 4px rgba(228,216,191,.4);
+}
+
 .search-box{
     position:relative;
 }
 
-.search-box input{
-    padding-left:45px;
-}
-
 .search-box i{
     position:absolute;
+    left:18px;
     top:50%;
-    left:16px;
     transform:translateY(-50%);
-    color:var(--text-soft);
+    color:#92817A;
+}
+
+.search-box input{
+    height:52px;
+    border-radius:30px;
+    padding-left:45px;
+    border:1px solid var(--border);
+    background:#fff;
+    transition:.3s;
+}
+
+.search-box input:focus{
+    box-shadow:0 0 0 4px rgba(228,216,191,.4);
+    border-color:var(--accent);
 }
 
 /* ==================================================
@@ -381,12 +423,20 @@ label{
 }
 
 .table tbody tr:hover{
-    background:var(--accent-soft);
+    background:transparent;
 }
 
 /* ==================================================
    BADGE
 ================================================== */
+.category-badge{
+    background:#F4EBDD;
+    color:#7A4E2D;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
 
 .badge{
     border-radius:30px;
@@ -474,21 +524,27 @@ label{
    STOK
 ================================================== */
 
-.stok-danger{
-    background:#FDECEC;
-    color:#C65D5D;
-    padding:6px 14px;
-    border-radius:30px;
-    font-size:12px;
-    font-weight:600;
+.stok-aman{
+    background:#E5F7EB;
+    color:#2E7D32;
 }
 
-.stok-warning{
-    background:#FFF3D6;
-    color:#B7791F;
-    padding:6px 14px;
+.stok-sedikit{
+    background:#FFF4E5;
+    color:#D97706;
+}
+
+.stok-habis{
+    background:#FDECEC;
+    color:#C62828;
+}
+
+.stok-aman,
+.stok-sedikit,
+.stok-habis{
+    padding:7px 14px;
     border-radius:30px;
-    font-size:12px;
+    font-size:13px;
     font-weight:600;
 }
 
@@ -1176,22 +1232,6 @@ label{
 /* ==================================================
    ACTION BUTTON
 ================================================== */
-
-.action-btn{
-    width:38px;
-    height:38px;
-    border:none;
-    border-radius:12px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    transition:.3s;
-}
-
-.action-btn:hover{
-    transform:translateY(-3px);
-}
-
 .action-view{
     background:#EEF2FF;
     color:#4F46E5;
@@ -1428,11 +1468,523 @@ label{
     }
 }
 
+/* =====================================
+   PRODUK TABLE NYAMBAKERY
+===================================== */
+
+.product-table{
+    border-collapse:separate;
+    border-spacing:0 12px;
+}
+
+.product-table thead th{
+    background:var(--accent-soft);
+    border:none;
+}
+
+.product-table tbody tr{
+    background:var(--card);
+    box-shadow:
+        0 8px 20px rgba(54,36,23,.08);
+    border-radius:18px;
+    transition:.3s;
+}
+
+.product-table tbody tr{
+    background:var(--card);
+    box-shadow:
+        0 8px 20px rgba(54,36,23,.08);
+    border-radius:18px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.product-table tbody tr:hover td{
+    background:var(--accent-soft);
+}
+
+.product-table tbody tr:hover{
+    transform:translateX(8px);
+}
+
+
+.product-table tbody td{
+    transition:
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease;
+}
+
+.thumbnail{
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:18px;
+    
+}
+.thumbnail-preview{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    border:1px solid #eee;
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.08);
+    display:block;
+}
+
+.gallery-preview{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.btn-delete-image{
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:50%;
+    background:#dc3545;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 5px 15px rgba(220,53,69,.3);
+    transition:.3s;
+}
+
+.btn-delete-image:hover{
+    transform:scale(1.1);
+}
+
+.product-table tbody tr:hover .thumbnail{
+    transform:scale(1.08);
+    box-shadow:
+        0 10px 25px rgba(54,36,23,.25);
+}
+.product-name{
+    transition:.3s;
+}
+
+.product-table tbody tr:hover .product-name{
+    color:#8B5E3C;
+}
+.category-badge{
+    transition:.3s;
+}
+
+.product-table tbody tr:hover .category-badge{
+    background:#E4D8BF;
+    transform:scale(1.05);
+}
+.action-btn{
+    opacity:.85;
+}
+
+.product-table tbody tr:hover .action-btn{
+    transform:translateY(-3px);
+}
+
+.price-old{
+    font-size:13px;
+    color:#999;
+    text-decoration:line-through;
+}
+
+.price-new{
+    color:#C65D5D;
+    font-weight:700;
+}
+
+.price-normal{
+    color:var(--primary);
+    font-weight:700;
+}
+
+.action-group{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+}
+
+.action-btn{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s ease;
+}
+
+.action-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+/* ===========================
+   BUTTON TAMBAH PRODUK
+=========================== */
+
+.btn-add-product{
+    background:var(--primary);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 24px;
+    border-radius:50px;
+    background:linear-gradient(
+        135deg,
+        #8B5E3C,
+        #5C3B28
+    );
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    box-shadow:
+        0 8px 20px rgba(92,59,40,.25);
+    transition:.3s ease;
+}
+
+.btn-add-product i{
+    font-size:18px;
+    transition:.3s;
+}
+
+.btn-add-product:hover{
+    color:#fff;
+    transform:translateY(-3px);
+    box-shadow:
+        0 12px 28px rgba(92,59,40,.35);
+}
+
+.btn-add-product:hover i{
+    transform:rotate(90deg);
+}
+
+/* ==================================
+   PAGINATION NYAMBAKERY
+================================== */
+
+.pagination{
+    gap:10px;
+}
+
+.pagination .page-item .page-link{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#FFFFFF;
+    color:#5C3B28;
+    font-weight:600;
+    box-shadow:
+        0 5px 15px rgba(92,59,40,.08);
+    transition:.3s;
+}
+
+.pagination .page-link:hover{
+    transform:translateY(-3px);
+    background:#E4D8BF;
+    color:#362417;
+}
+
+.pagination .page-item.active .page-link{
+    background:linear-gradient(
+        135deg,
+        #8B5E3C,
+        #5C3B28
+    );
+    color:#fff;
+    box-shadow:
+        0 8px 20px rgba(92,59,40,.25);
+}
+
+.pagination .page-link:focus{
+    box-shadow:none;
+}
+
+.product-table{
+    table-layout:fixed;
+    width:100%;
+}
+
+.product-table td{
+    vertical-align:middle;
+}
+
+.product-table td,
+.product-table th{
+    padding:22px 15px;
+}
+
+.product-name{
+    font-size:16px;
+    font-weight:700;
+    color:#362417;
+}
+
+.product-slug{
+    color:#8A7B73;
+    font-size:13px;
+}
+
+🔥 ✅ 🆕
+
+
+/* ===========================
+   BUTTON TAMBAH PRODUK
+=========================== */
+
+.btn-kembali{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    border-radius:14px;
+    background:#E8D8C3;
+    color:#5C3B28;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-kembali:hover{
+    background:#D7BFA6;
+    color:#3E271B;
+    transform:translateY(-2px);
+}
+
+.btn-detail{
+    border:none;
+    border-radius:12px;
+    padding:8px 16px;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-detail-add{
+    background:#8B5E3C;
+    color:#fff;
+}
+
+.btn-detail-add:hover{
+    background:#6F472D;
+    transform:translateY(-2px);
+}
+
+.btn-detail-delete{
+    background:#F3E2D3;
+    color:#A14A2A;
+}
+
+.btn-detail-delete:hover{
+    background:#E8C7AF;
+    color:#7D3115;
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   TAMBAH PRODUK BUTTON
+========================== */
+
+.btn-add-detail{
+    background:#8B5E3C;
+    color:#fff;
+    border:none;
+    padding:11px 20px;
+    border-radius:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-add-detail:hover{
+    background:#6F472D;
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(92,59,40,.25);
+}
+
+.btn-delete-detail{
+    background:#FCE7E7;
+    color:#C65D5D;
+    border:none;
+    padding:8px 14px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-delete-detail:hover{
+    background:#F7D0D0;
+    transform:translateY(-2px);
+}
+
+.btn-batal{
+    background:#EEE5DC;
+    color:#5C3B28;
+    text-decoration:none;
+    padding:11px 22px;
+    border-radius:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-batal:hover{
+    background:#DDCBB8;
+    color:#3E271B;
+    transform:translateY(-2px);
+}
+
+.btn-simpan{
+    background:#8B5E3C;
+    color:#fff;
+    border:none;
+    padding:11px 24px;
+    border-radius:14px;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 6px 18px rgba(92,59,40,.2);
+}
+
+.btn-simpan:hover{
+    background:#6F472D;
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(92,59,40,.3);
+}
+
+.btn-batal{
+    background:#EFE1D1;
+    color:#5C3B28;
+    text-decoration:none;
+    padding:11px 24px;
+    border-radius:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-batal:hover{
+    background:#E1CDB7;
+    color:#3E271B;
+    transform:translateY(-2px);
+}
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:30px;
+}
+
+.gallery-item{
+    width:180px;
+    position:relative;
+}
+
+.gallery-preview{
+    width:180px;
+    height:120px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(54,36,23,.15);
+}
+
+.gallery-preview:hover{
+    transform:scale(1.03);
+}
+
+.btn-delete-image{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.product-title{
+    font-size:32px;
+    font-weight:700;
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+.info-box{
+    background:#faf8f5;
+    border:1px solid #ebe4dc;
+    border-radius:18px;
+    padding:18px 22px;
+    margin-bottom:16px;
+    transition:.3s;
+}
+
+.info-box:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(54,36,23,.08);
+}
+
+.info-label{
+    font-size:13px;
+    color:#8d7b72;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.info-value{
+    font-size:20px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.status-title{
+    font-size:24px;
+    font-weight:700;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.status-card{
+    background:#faf8f5;
+    border:1px solid #ebe4dc;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.status-card small{
+    display:block;
+    color:#8d7b72;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.status-card strong{
+    font-size:22px;
+    color:var(--primary);
+}
 
 .dashboard-card,
 .quick-action,
 .card-custom{
     animation:fadeUp .5s ease;
+}
+
+.action-group{
+    display:flex;
+    gap:8px;
+    justify-content:flex-start;
 }
 
 @keyframes fadeUp{

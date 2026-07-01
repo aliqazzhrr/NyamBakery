@@ -8,6 +8,7 @@ if (!isset($_SESSION['admin'])) {
 
 require_once '../includes/koneksi.php';
 require_once '../includes/permission.php';
+
 cekRole('produk_hapus');
 
 /** @var mysqli $conn */
@@ -18,7 +19,22 @@ $id = isset($_GET['id'])
 
 /*
 |--------------------------------------------------------------------------
-| Cek Produk
+| Validasi ID
+|--------------------------------------------------------------------------
+*/
+
+if ($id <= 0) {
+
+    $_SESSION['error'] =
+        'ID produk tidak valid';
+
+    header("Location: produk.php");
+    exit;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Ambil Data Produk
 |--------------------------------------------------------------------------
 */
 
@@ -32,11 +48,41 @@ $produk = mysqli_fetch_assoc($queryProduk);
 
 if (!$produk) {
 
-    $_SESSION['error'] = 'Produk tidak ditemukan';
+    $_SESSION['error'] =
+        'Produk tidak ditemukan';
 
     header("Location: produk.php");
     exit;
 }
+
+/*
+|--------------------------------------------------------------------------
+| Cek Apakah Produk Sudah Pernah Dipesan
+|--------------------------------------------------------------------------
+|
+| Aktifkan bagian ini jika tabel detail_pesanan
+| memiliki kolom produk_id.
+|
+*/
+
+/*
+$cekPesanan = mysqli_query($conn, "
+    SELECT COUNT(*) AS total
+    FROM detail_pesanan
+    WHERE produk_id = '$id'
+");
+
+$dataPesanan = mysqli_fetch_assoc($cekPesanan);
+
+if ($dataPesanan['total'] > 0) {
+
+    $_SESSION['error'] =
+        'Produk sudah pernah dipesan dan tidak dapat dihapus';
+
+    header("Location: produk.php");
+    exit;
+}
+*/
 
 /*
 |--------------------------------------------------------------------------
@@ -46,18 +92,18 @@ if (!$produk) {
 
 if (!empty($produk['thumbnail'])) {
 
-    $thumbnail =
+    $pathThumbnail =
         "../uploads/produk/" .
         $produk['thumbnail'];
 
-    if (file_exists($thumbnail)) {
-        unlink($thumbnail);
+    if (file_exists($pathThumbnail)) {
+        unlink($pathThumbnail);
     }
 }
 
 /*
 |--------------------------------------------------------------------------
-| Ambil Galeri
+| Ambil Galeri Produk
 |--------------------------------------------------------------------------
 */
 
@@ -75,12 +121,15 @@ $queryGaleri = mysqli_query($conn, "
 
 while ($galeri = mysqli_fetch_assoc($queryGaleri)) {
 
-    $gambar =
-        "../uploads/galeri/" .
-        $galeri['gambar'];
+    if (!empty($galeri['gambar'])) {
 
-    if (file_exists($gambar)) {
-        unlink($gambar);
+        $pathGaleri =
+            "../uploads/galeri/" .
+            $galeri['gambar'];
+
+        if (file_exists($pathGaleri)) {
+            unlink($pathGaleri);
+        }
     }
 }
 
@@ -101,7 +150,7 @@ mysqli_query($conn, "
 |--------------------------------------------------------------------------
 */
 
-$hapus = mysqli_query($conn, "
+$hapusProduk = mysqli_query($conn, "
     DELETE FROM produk
     WHERE id = '$id'
 ");
@@ -112,7 +161,7 @@ $hapus = mysqli_query($conn, "
 |--------------------------------------------------------------------------
 */
 
-if ($hapus) {
+if ($hapusProduk) {
 
     $_SESSION['success'] =
         '🗑️ Produk berhasil dihapus';
@@ -120,9 +169,9 @@ if ($hapus) {
 } else {
 
     $_SESSION['error'] =
-        'Produk gagal dihapus';
+        'Produk gagal dihapus : ' .
+        mysqli_error($conn);
 }
 
 header("Location: produk.php");
 exit;
-?>f
